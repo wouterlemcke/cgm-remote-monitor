@@ -1,6 +1,7 @@
 import '../static/css/drawer.css';
 import '../static/css/dropdown.css';
 import '../static/css/sgv.css';
+import '../static/css/material-dashboard.css';
 
 $ = require("jquery");
 
@@ -40,6 +41,8 @@ window.Nightscout.profileclient = require('../lib/profile/profileeditor');
 window.Nightscout.foodclient = require('../lib/food/food');
 
 console.info('Nightscout bundle ready');
+
+require('../lib/client/material-dashboard').init();
 
 // Needed for Hot Module Replacement
 if(typeof(module.hot) !== 'undefined') {
