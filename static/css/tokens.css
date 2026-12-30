@@ -1,0 +1,19 @@
+/* Fonts and colours shared by the main page and the reports. */
+@import url('https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600&display=swap');
+
+:root {
+  color-scheme: light;
+  --ns-bg: #F2F5F9; --ns-surface: #FFFFFF; --ns-ink: #15213B; --ns-soft: #526079; --ns-line: #D3DBE7; --ns-field: #77849C; --ns-quiet: #E3E9F2;
+  --ns-band: #D9ECE6; --ns-band-ink: #0B5F50; --ns-inrange: #00806A; --ns-high: #C77700; --ns-low: #B3261E;
+  --ns-insulin: #4A5FC1; --ns-basal: #D9DFF6; --ns-btn: #15213B; --ns-btn-ink: #FFFFFF; --ns-pick: #0E6656; --ns-link: #0B5F50;
+  --ns-hero: #0E6656; --ns-hero-ink: #FFFFFF; --ns-hero-btn: #FFFFFF; --ns-hero-btn-ink: #0B4A3F;
+  --ns-display: 'Red Hat Display', system-ui, sans-serif;
+  --ns-text: 'Red Hat Text', system-ui, sans-serif;
+}
+:root[data-appearance=night] {
+  color-scheme: dark;
+  --ns-bg: #0C1322; --ns-surface: #18223A; --ns-ink: #E6ECF8; --ns-soft: #A3AFC8; --ns-line: #2C3956; --ns-field: #7585A6; --ns-quiet: #26324F;
+  --ns-band: #12332F; --ns-band-ink: #7FD6C2; --ns-inrange: #1FA98C; --ns-high: #C99400; --ns-low: #DD3B45;
+  --ns-insulin: #7D8EF0; --ns-basal: #29345F; --ns-btn: #E6ECF8; --ns-btn-ink: #0C1322; --ns-pick: #0E6656; --ns-link: #7FD6C2;
+  --ns-hero: #0C463D;
+}

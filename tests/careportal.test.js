@@ -387,4 +387,25 @@ describe('careportal', function ( ) {
     checkLoopSubmission('Temporary Override Cancel');
   });
 
+  it('picks the event type from a tile and sums up what will be saved', function () {
+    var client = window.Nightscout.client;
+    client.init();
+    client.dataUpdate(nowData);
+    client.careportal.prepareEvents();
+    client.careportal.prepare();
+
+    $('#nsSummary').text().should.equal('');
+
+    $('.ns-tile').first().click();
+    $('#eventType').val().should.equal('Meal Bolus');
+    $('.ns-tile').first().attr('aria-pressed').should.equal('true');
+
+    var plus = $('#carbsGiven').parent().find('button').last();
+    plus.click();
+    plus.click();
+    var carbs = client.careportal.gatherData().carbs;
+    carbs.should.be.greaterThan(0);
+    $('#nsSummary').text().should.containEql(carbs + ' g');
+  });
+
 });
