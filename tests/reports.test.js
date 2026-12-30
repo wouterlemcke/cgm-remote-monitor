@@ -415,6 +415,13 @@ describe.skip('reports', function ( ) {
       $('.ui-button:contains("Save")').click();
 
       var result = $('body').html();
+      // overview: a headline, five zones that add up to all readings, and a row per day
+      $('#tabnav > li:first').attr('id').should.equal('overview');
+      $('#overview-content .ov-headline').text().should.not.be.empty();
+      $('#overview-content .ov-zones dd').length.should.equal(5);
+      $('#overview-content .ov-days li').length.should.be.greaterThan(0);
+      $('#overview-content').html().should.not.match(/NaN|undefined/);
+
       result.indexOf('Milk now').should.be.greaterThan(-1); // daytoday
       result.indexOf('50 g').should.be.greaterThan(-1); // daytoday
       result.indexOf('TDD average:</b> 2.9U').should.be.greaterThan(-1); // daytoday

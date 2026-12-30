@@ -28,15 +28,20 @@
   <link rel="preload" href="/css/report.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" href="/css/dropdown.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" href="/css/ui-lightness/jquery-ui.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="stylesheet" href="/css/redesign-report.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <%- include('preloadCSS')%>
   
 </head>
-  <body>
+  <body class="ns-report">
     <%- include('partials/toolbar') %>
 
   <ul id="tabnav">
   </ul>
   <main>
+    <div id="rp_periods"></div>
+    <details id="rp_morefilters">
+    <summary class="translate">Other period and filters</summary>
     <table>
       <tr>
         <td><input type="checkbox" id="rp_enabledate" checked></td>
@@ -116,6 +121,7 @@
         </tr>
       </tr>
     </table>
+    </details>
     <button id="rp_show" class="translate">Show</button>
     <div id="info"></div>
     <hr>
